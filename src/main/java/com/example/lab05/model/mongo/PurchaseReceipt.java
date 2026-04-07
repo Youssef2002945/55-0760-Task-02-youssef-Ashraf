@@ -1,9 +1,13 @@
 package com.example.lab05.model.mongo;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 import java.util.Map;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Document(collection = "purchase_receipts")
 public class PurchaseReceipt {
@@ -19,8 +23,17 @@ public class PurchaseReceipt {
     private Map<String, Object> purchaseDetails;
     private LocalDateTime purchasedAt;
 
-    public PurchaseReceipt(String personName, String productName, String productCategory,
-                           Integer quantity, Double unitPrice, Map<String, Object> purchaseDetails) {
+    // No-arg constructor for Jackson deserialization
+    public PurchaseReceipt() {}
+
+    @JsonCreator
+    public PurchaseReceipt(
+            @JsonProperty("personName") String personName,
+            @JsonProperty("productName") String productName,
+            @JsonProperty("productCategory") String productCategory,
+            @JsonProperty("quantity") Integer quantity,
+            @JsonProperty("unitPrice") Double unitPrice,
+            @JsonProperty("purchaseDetails") Map<String, Object> purchaseDetails) {
         this.personName = personName;
         this.productName = productName;
         this.productCategory = productCategory;
@@ -31,7 +44,6 @@ public class PurchaseReceipt {
         this.purchasedAt = LocalDateTime.now();
     }
 
-    // Getters and Setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
