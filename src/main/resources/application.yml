@@ -45,5 +45,4 @@ spring:
 USER_NAME: youssef_ashraf # Replace with your name
 ID: 55-0760 # Replace with your ID
 app:
-  version: "1.0.0"
-  description: "Smart E-Commerce Platform"
+  description: "Smart E-Commerce Purchase API"
